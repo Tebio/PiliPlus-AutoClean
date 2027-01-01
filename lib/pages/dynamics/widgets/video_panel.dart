@@ -7,6 +7,7 @@ import 'package:PiliPlus/common/widgets/watch_later_button.dart';
 import 'package:PiliPlus/http/user.dart';
 import 'package:PiliPlus/models/common/badge_type.dart';
 import 'package:PiliPlus/models/dynamics/result.dart';
+import 'package:PiliPlus/utils/extension/theme_ext.dart';
 import 'package:PiliPlus/utils/num_utils.dart';
 import 'package:PiliPlus/utils/storage_pref.dart';
 import 'package:flutter/services.dart';
@@ -53,23 +54,22 @@ Widget videoSeasonWidget(
           Stack(
             clipBehavior: Clip.none,
             children: [
-              LayoutBuilder(
-                builder: (context, constraints) => GestureDetector(
-                  // 长按封面加入稍后再看（卡片级长按仍是动态的更多菜单）
-                  onLongPress:
-                      Pref.coverLongPressLater &&
-                          (video.bvid?.isNotEmpty == true || video.aid != null)
-                      ? () {
-                          HapticFeedback.mediumImpact();
-                          UserHttp.toViewLater(
-                            bvid: video.bvid,
-                            aid: video.aid,
-                          );
-                        }
-                      : null,
-                  child: NetworkImgLayer(
-                    width: constraints.maxWidth,
-                    height: constraints.maxWidth / Style.aspectRatio16x9,
+              GestureDetector(
+                // 长按封面加入稍后再看（卡片级长按仍是动态的更多菜单）
+                onLongPress:
+                    Pref.coverLongPressLater &&
+                        (video.bvid?.isNotEmpty == true || video.aid != null)
+                    ? () {
+                        HapticFeedback.mediumImpact();
+                        UserHttp.toViewLater(
+                          bvid: video.bvid,
+                          aid: video.aid,
+                        );
+                      }
+                    : null,
+                child: AspectRatio(
+                  aspectRatio: Style.aspectRatio16x9,
+                  child: NetworkImgLayer.adaptive(
                     src: cover,
                     quality: 40,
                   ),
@@ -152,7 +152,7 @@ Widget videoSeasonWidget(
           Text(
             title,
             maxLines: isDetail ? null : 1,
-            style: const TextStyle(fontWeight: FontWeight.bold),
+            style: TextStyle(fontWeight: theme.bold),
             overflow: isDetail ? null : TextOverflow.ellipsis,
           ),
       ],

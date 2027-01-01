@@ -37,7 +37,8 @@ abstract final class SettingBoxKey {
       fullscreenClockOffsetX = 'fullscreenClockOffsetX',
       fullscreenClockOffsetY = 'fullscreenClockOffsetY',
       playerVolume = 'playerVolume',
-      maxVolume = 'maxVolume';
+      maxVolume = 'maxVolume',
+      showImageViewProgress = 'showImageViewProgress';
 
   static const String enableVerticalExpand = 'enableVerticalExpand',
       feedBackEnable = 'feedBackEnable',
@@ -144,7 +145,7 @@ abstract final class SettingBoxKey {
       banWordForDyn = 'banWordForDyn',
       enableLog = 'enableLog',
       memberTab = 'memberTab',
-      dynamicDetailRatio = 'dynamicDetailRatio',
+      dynamicDetailRatioV2 = 'dynamicDetailRatioV2',
       directExitOnBack = 'directExitOnBack',
       quickFavId = 'quickFavId',
       showFsScreenshotBtn = 'showFsScreenshotBtn',
@@ -162,6 +163,7 @@ abstract final class SettingBoxKey {
       autoRemoveWatchedLaterMinDuration =
           'autoRemoveWatchedLaterMinDuration',
       enableTapDm = 'enableTapDm',
+      enableTwoFingerDoubleTapDm = 'enableTwoFingerDoubleTapDm',
       setSystemBrightness = 'setSystemBrightness',
       downloadPath = 'downloadPath',
       cachePlayInfo = 'cachePlayInfo',
